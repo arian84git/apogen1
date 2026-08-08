@@ -21,9 +21,9 @@ body{background:var(--bg);color:var(--txt);font-family:'BNazanin','B Nazanin','T
 
 /* ===== هدر موبایل-فرست ===== */
 .top-bar{position:sticky;top:0;z-index:200;background:var(--sur);border-bottom:1px solid var(--bdr);height:var(--hh);display:flex;align-items:center;padding:0 12px;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.06);flex-wrap:nowrap;overflow:hidden}
-.logo{font-size:1.1em;font-weight:bold;color:var(--navy);text-decoration:none;white-space:nowrap;flex-shrink:0}
+.logo{font-size:1.3em;font-weight:bold;color:var(--navy);text-decoration:none;white-space:nowrap;flex-shrink:0}
 .logo span{color:var(--teal)}
-.lesson-title-top{flex:1;font-size:1em;font-weight:bold;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
+.lesson-title-top{flex:1;font-size:1.2em;font-weight:bold;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
 .tb-btns{display:flex;gap:4px;flex-shrink:0}
 .tb-btn{background:none;border:1px solid var(--bdr);border-radius:7px;padding:4px 8px;cursor:pointer;font-size:.75em;color:var(--txt);transition:.2s;white-space:nowrap;font-family:inherit;display:flex;align-items:center;gap:3px}
 .tb-btn:hover,.tb-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -74,11 +74,11 @@ body.focus .snav,body.focus .mcol{display:none}
 
 /* واترمارک - پشت محتوا */
 .wmlayer{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden;opacity:0.12}
-.wm{position:absolute;color:#1e3c72;font-size:11px;transform:rotate(-30deg);white-space:nowrap;font-weight:bold;user-select:none;-webkit-user-select:none;font-family:Arial,sans-serif;letter-spacing:1px;line-height:1.4;text-shadow:none;opacity:0.15}
+.wm{position:absolute;color:#1e3c72;font-size:11px;transform:rotate(-30deg);white-space:nowrap;font-weight:bold;font-family:Arial,sans-serif;letter-spacing:1px;line-height:1.4;opacity:0.15}
 
-.lcontent{padding:28px 36px;font-family:'BNazanin','B Nazanin','Tahoma',sans-serif;position:relative;z-index:2;background:var(--sur)}
-.lcontent h1{font-size:1.65em;color:var(--navy);margin-bottom:8px}
-.lcontent h2{font-size:1.25em;color:var(--navy);margin:28px 0 10px;padding-bottom:5px;border-bottom:2px solid var(--bdr)}
+.lcontent{padding:28px 36px;font-family:'BNazanin','B Nazanin','Tahoma',sans-serif;position:relative;z-index:2;background:var(--sur);user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none}
+.lcontent h1{font-size:1.65em;color:var(--navy);margin-bottom:20px;margin-top:10px}
+.lcontent h2{font-size:1.25em;color:var(--navy);margin:35px 0 15px;padding-bottom:5px;border-bottom:2px solid var(--bdr)}
 .lcontent h2::before{content:'';display:inline-block;width:4px;height:.85em;background:var(--teal);border-radius:2px;margin-left:8px;vertical-align:middle}
 .lcontent h3{font-size:1.06em;color:var(--navy);margin:18px 0 7px}
 .lcontent p{margin-bottom:12px;text-align:justify}
@@ -113,6 +113,7 @@ body.night .box-info{background:#192240;color:#9ab4f0}
 .hl-y{background:rgba(255,220,0,.45);border-radius:2px;padding:0 1px}
 .hl-g{background:rgba(39,174,96,.28);border-radius:2px;padding:0 1px}
 .hl-p{background:rgba(231,76,60,.2);border-radius:2px;padding:0 1px}
+.hl-text{user-select:text!important;-webkit-user-select:text!important;-moz-user-select:text!important;-ms-user-select:text!important;cursor:text}
 
 /* toolbar انتخاب */
 #stb{display:none;position:fixed;background:var(--navy);border-radius:10px;padding:5px 8px;gap:4px;z-index:600;box-shadow:0 4px 16px rgba(0,0,0,.3);transform:translateX(50%)}
@@ -668,16 +669,16 @@ function watermark() {
     
     const H    = lcEl.scrollHeight || lcEl.offsetHeight;
     const W    = lbody.offsetWidth;
-    // یک واترمارک هر 200px ارتفاع - تراکم بیشتر برای پوشش کامل
-    const cnt = Math.max(10, Math.floor(H / 200));
+    // یک واترمارک هر 120px ارتفاع - تراکم بسیار بیشتر برای پوشش کامل پشت متن
+    const cnt = Math.max(15, Math.floor(H / 120));
     for (let i = 0; i < cnt; i++) {
-      for (let j = 0; j < 3; j++) { // 3 ستون واترمارک
+      for (let j = 0; j < 4; j++) { // 4 ستون واترمارک برای پوشش بهتر
         const sp = document.createElement('span');
         sp.className = 'wm';
         sp.textContent = txt;
-        // توزیع یکنواخت در تمام صفحه
-        const topPx  = Math.floor((H / cnt) * i + 30 + Math.random() * 40);
-        const leftPx = Math.floor((W / 3) * j + 20 + Math.random() * 30);
+        // توزیع یکنواخت در تمام صفحه با همپوشانی
+        const topPx  = Math.floor((H / cnt) * i + 20 + (i % 2) * 30);
+        const leftPx = Math.floor((W / 4) * j + 10 + (j % 2) * 20);
         sp.style.top  = topPx + 'px';
         sp.style.left = leftPx + 'px';
         layer.appendChild(sp);
@@ -685,11 +686,20 @@ function watermark() {
     }
   }
 
-  // اجرا بعد از رندر کامل محتوا
-  setTimeout(place, 600);
-  setTimeout(place, 1200);
-  setTimeout(place, 2000);
+  // اجرا بعد از رندر کامل محتوا - چندین بار برای اطمینان
+  setTimeout(place, 400);
+  setTimeout(place, 800);
+  setTimeout(place, 1500);
+  setTimeout(place, 2500);
   window.addEventListener('resize', () => setTimeout(place, 300));
+  
+  // مشاهده تغییرات DOM با MutationObserver
+  const lcEl = document.getElementById('lcEl');
+  if (lcEl && window.MutationObserver) {
+    new MutationObserver(() => {
+      setTimeout(place, 200);
+    }).observe(lcEl, {childList: true, subtree: true, characterData: true});
+  }
 }
 
 // ===== جلوگیری از کپی =====
@@ -924,6 +934,9 @@ function loadSettings() {
 }
 
 // ===== هایلایت =====
+let hlOn = false;
+let curHL = 'y';
+
 function setHL(c) {
   hlOn = !!c; curHL = c;
   ['y','g','p','n'].forEach(k => document.getElementById('hl'+k)?.classList.remove('hon'));
@@ -936,24 +949,46 @@ function selSetup() {
   const tb = document.getElementById('stb');
   const lcEl = document.getElementById('lcEl');
   
+  let isSelecting = false;
+  let selectTimeout = null;
+  
+  // فعال‌سازی هایلایت با کشیدن روی متن - فقط وقتی رنگ انتخاب شده
+  lcEl.addEventListener('mousedown', e => {
+    if (!hlOn || !curHL) return;
+    isSelecting = true;
+    // اجازه انتخاب متن هنگام کشیدن ماوس
+    lcEl.classList.add('hl-text');
+  });
+  
   document.addEventListener('mouseup', () => {
-    setTimeout(() => {
-      const sel = window.getSelection();
-      if (!sel || !sel.toString().trim()) { tb.classList.remove('on'); return; }
-      const range = sel.getRangeAt(0);
-      if (!lcEl || !lcEl.contains(range.commonAncestorContainer)) {
-        tb.classList.remove('on'); return;
-      }
-      const rect = range.getBoundingClientRect();
-      // موقعیت toolbar
-      tb.style.top  = (rect.top + window.scrollY - 46) + 'px';
-      tb.style.left = (rect.left + window.scrollX + rect.width / 2) + 'px';
-      tb.classList.add('on');
-    }, 10);
+    if (isSelecting) {
+      isSelecting = false;
+      setTimeout(() => {
+        const sel = window.getSelection();
+        if (!sel || !sel.toString().trim()) { 
+          tb.classList.remove('on'); 
+          lcEl.classList.remove('hl-text');
+          return; 
+        }
+        const range = sel.getRangeAt(0);
+        if (!lcEl || !lcEl.contains(range.commonAncestorContainer)) {
+          tb.classList.remove('on'); 
+          lcEl.classList.remove('hl-text');
+          return;
+        }
+        const rect = range.getBoundingClientRect();
+        tb.style.top  = (rect.top + window.scrollY - 46) + 'px';
+        tb.style.left = (rect.left + window.scrollX + rect.width / 2) + 'px';
+        tb.classList.add('on');
+      }, 50);
+    }
   });
   
   document.addEventListener('mousedown', e => {
-    if (!tb.contains(e.target)) tb.classList.remove('on');
+    if (!tb.contains(e.target) && !lcEl.contains(e.target)) {
+      tb.classList.remove('on');
+      lcEl.classList.remove('hl-text');
+    }
   });
   
   // لمس موبایل
