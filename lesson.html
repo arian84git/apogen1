@@ -23,7 +23,7 @@ body{background:var(--bg);color:var(--txt);font-family:'BNazanin','B Nazanin','T
 .top-bar{position:sticky;top:0;z-index:200;background:var(--sur);border-bottom:1px solid var(--bdr);height:var(--hh);display:flex;align-items:center;padding:0 12px;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.06);flex-wrap:nowrap;overflow:hidden}
 .logo{font-size:1.1em;font-weight:bold;color:var(--navy);text-decoration:none;white-space:nowrap;flex-shrink:0}
 .logo span{color:var(--teal)}
-.lesson-title-top{flex:1;font-size:.78em;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
+.lesson-title-top{flex:1;font-size:1em;font-weight:bold;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
 .tb-btns{display:flex;gap:4px;flex-shrink:0}
 .tb-btn{background:none;border:1px solid var(--bdr);border-radius:7px;padding:4px 8px;cursor:pointer;font-size:.75em;color:var(--txt);transition:.2s;white-space:nowrap;font-family:inherit;display:flex;align-items:center;gap:3px}
 .tb-btn:hover,.tb-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -59,7 +59,7 @@ body.focus .snav,body.focus .mcol{display:none}
 
 /* ===== بدنه درس ===== */
 .lbody{background:var(--sur);border-radius:18px;padding:0;box-shadow:0 2px 14px rgba(0,0,0,.07);border:1px solid var(--bdr);position:relative;overflow:hidden}
-.lcontent{user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;position:relative;z-index:2}
+.lcontent{position:relative;z-index:2}
 
 /* تصویر شاخص درس */
 .lesson-hero{width:100%;max-height:400px;object-fit:cover;display:block;border-radius:16px 16px 0 0}
@@ -313,21 +313,20 @@ input[type=range]{accent-color:var(--teal);flex:1;min-width:70px}
 
   <!-- محتوا -->
   <main id="mainCol">
-    <!-- متا درس - وسط‌چین با تصویر بالا -->
-    <div class="card meta-centered" id="metaBar" style="margin-bottom:0">
-      <div style="width:100%">
-        <div style="font-size:.74em;color:var(--muted);margin-bottom:3px" id="bcEl">...</div>
-        <h1 style="font-size:1.35em;color:var(--navy);margin-bottom:5px" id="titleEl">...</h1>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:.78em;color:var(--muted)" id="metaEl"></div>
-        <div id="tagsEl" style="margin-top:6px"></div>
-      </div>
-    </div>
-
-    <!-- بدنه درس -->
+    <!-- بدنه درس با تصویر بزرگ بالا و اطلاعات وسط‌چین زیر آن -->
     <article class="lbody" id="lbody">
       <div class="wmlayer" id="wml"></div>
-      <!-- تصویر hero -->
+      <!-- تصویر hero بزرگ در بالا -->
       <div id="heroWrap"></div>
+      <!-- اطلاعات درس وسط‌چین زیر تصویر -->
+      <div class="meta-centered" style="padding:20px 24px;margin-bottom:0">
+        <div style="width:100%">
+          <div style="font-size:.74em;color:var(--muted);margin-bottom:3px" id="bcEl">...</div>
+          <h1 style="font-size:1.35em;color:var(--navy);margin-bottom:5px" id="titleEl">...</h1>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:.78em;color:var(--muted)" id="metaEl"></div>
+          <div id="tagsEl" style="margin-top:6px"></div>
+        </div>
+      </div>
       <!-- محتوا -->
       <div class="lcontent" id="lcEl">
         <p style="text-align:center;color:var(--muted);padding:50px 20px">در حال بارگذاری...</p>
@@ -695,14 +694,8 @@ function watermark() {
 
 // ===== جلوگیری از کپی =====
 function noCopy() {
-  const lcontent = document.getElementById('lcontent');
+  const lcontent = document.querySelector('.lcontent');
   if (!lcontent) return;
-  
-  // غیرفعال کردن انتخاب متن در کل محتوا
-  lcontent.style.userSelect = 'none';
-  lcontent.style.webkitUserSelect = 'none';
-  lcontent.style.mozUserSelect = 'none';
-  lcontent.style.msUserSelect = 'none';
   
   // جلوگیری از منوی راست‌کلیک
   lcontent.addEventListener('contextmenu', e => {
@@ -739,9 +732,12 @@ function noCopy() {
     }
     if (e.key==='F12'||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['I','J','C'].includes(e.key))) {
       e.preventDefault();
-      toast('🚫 دسترسی به ابزار توسعه‌دهنده مجاز نیست');
+      toast('🚫 ابزار توسعه‌دهنده مجاز نیست');
     }
   });
+  
+  // Drag ممنوع
+  lcontent.addEventListener('dragstart', e => e.preventDefault());
 }
 
 // ===== پیشرفت اسکرول =====
@@ -865,6 +861,13 @@ async function loadLocal() {
   if (n) document.getElementById('noteEl').value = n;
   isFav = localStorage.getItem('lf_' + lid) === '1';
   updFav();
+  
+  // بارگذاری هایلایت‌های ذخیره شده
+  const hl = localStorage.getItem('lhl_' + lid);
+  if (hl && document.getElementById('lcEl')) {
+    document.getElementById('lcEl').innerHTML = hl;
+  }
+  
   const p = await api(`/api/lesson_get_progress.php?lesson_id=${lid}`);
   if (p?.note && !n) document.getElementById('noteEl').value = p.note;
 }
@@ -931,34 +934,40 @@ function setHL(c) {
 // ===== toolbar انتخاب =====
 function selSetup() {
   const tb = document.getElementById('stb');
+  const lcEl = document.getElementById('lcEl');
+  
   document.addEventListener('mouseup', () => {
-    const sel = window.getSelection();
-    if (!sel || !sel.toString().trim()) { tb.classList.remove('on'); return; }
-    const range = sel.getRangeAt(0);
-    if (!document.getElementById('lcEl').contains(range.commonAncestorContainer)) {
-      tb.classList.remove('on'); return;
-    }
-    const rect = range.getBoundingClientRect();
-    // موقعیت toolbar
-    tb.style.top  = (rect.top + window.scrollY - 46) + 'px';
-    tb.style.left = (rect.left + window.scrollX + rect.width / 2) + 'px';
-    tb.classList.add('on');
+    setTimeout(() => {
+      const sel = window.getSelection();
+      if (!sel || !sel.toString().trim()) { tb.classList.remove('on'); return; }
+      const range = sel.getRangeAt(0);
+      if (!lcEl || !lcEl.contains(range.commonAncestorContainer)) {
+        tb.classList.remove('on'); return;
+      }
+      const rect = range.getBoundingClientRect();
+      // موقعیت toolbar
+      tb.style.top  = (rect.top + window.scrollY - 46) + 'px';
+      tb.style.left = (rect.left + window.scrollX + rect.width / 2) + 'px';
+      tb.classList.add('on');
+    }, 10);
   });
+  
   document.addEventListener('mousedown', e => {
     if (!tb.contains(e.target)) tb.classList.remove('on');
   });
+  
   // لمس موبایل
   document.addEventListener('touchend', () => {
     setTimeout(() => {
       const sel = window.getSelection();
       if (!sel || !sel.toString().trim()) { tb.classList.remove('on'); return; }
       const range = sel.getRangeAt(0);
-      if (!document.getElementById('lcEl').contains(range.commonAncestorContainer)) { tb.classList.remove('on'); return; }
+      if (!lcEl || !lcEl.contains(range.commonAncestorContainer)) { tb.classList.remove('on'); return; }
       const rect = range.getBoundingClientRect();
       tb.style.top  = (rect.top + window.scrollY - 46) + 'px';
       tb.style.left = (rect.left + window.scrollX + rect.width / 2) + 'px';
       tb.classList.add('on');
-    }, 200);
+    }, 300);
   });
 }
 
