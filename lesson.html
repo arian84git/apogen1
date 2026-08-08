@@ -886,6 +886,7 @@ async function saveNote() {
   await api('/api/lesson_save_note.php', {method:'POST', body:JSON.stringify({lesson_id:lid, note:n})});
   toast('📝 یادداشت ذخیره شد');
 }
+window.saveNote = saveNote;
 
 // ===== داده محلی =====
 async function loadLocal() {
@@ -912,6 +913,8 @@ async function toggleFav() {
   await api('/api/lesson_toggle_fav.php', {method:'POST', body:JSON.stringify({lesson_id:lid, is_fav:isFav?1:0})});
   toast(isFav ? '❤️ به علاقه‌مندی‌ها اضافه شد' : 'از علاقه‌مندی‌ها حذف شد');
 }
+window.toggleFav = toggleFav;
+
 function updFav() {
   const b = document.getElementById('favBtn');
   b.textContent = isFav ? '❤️' : '♡';
@@ -925,11 +928,13 @@ function toggleFocus() {
   document.getElementById('focusBtn').classList.toggle('on', on);
   localStorage.setItem('fm', on ? '1' : '0');
 }
+window.toggleFocus = toggleFocus;
 
 // ===== TOC موبایل =====
 function toggleTOC() {
   document.body.classList.toggle('show-toc');
 }
+window.toggleTOC = toggleTOC;
 
 // ===== حالت شب =====
 function toggleNight() {
@@ -938,13 +943,19 @@ function toggleNight() {
   document.getElementById('nightBtn').textContent = on ? '☀️' : '🌙';
   localStorage.setItem('nm', on ? '1' : '0');
 }
+window.toggleNight = toggleNight;
 
 // ===== تنظیمات =====
 function toggleRSet() { document.getElementById('rset').classList.toggle('on'); }
+window.toggleRSet = toggleRSet;
 function chFS(d) { const r = document.getElementById('fsr'); setFS(Math.max(14, Math.min(24, parseInt(r.value)+d))); }
+window.chFS = chFS;
 function setFS(v) { v=parseInt(v); document.documentElement.style.setProperty('--fs',v+'px'); document.getElementById('fsr').value=v; document.getElementById('fslbl').textContent=v; localStorage.setItem('lfs',v); }
+window.setFS = setFS;
 function chLH(d) { const r=document.getElementById('lhr'); setLH((parseFloat(r.value)+d).toFixed(1)); }
+window.chLH = chLH;
 function setLH(v) { document.documentElement.style.setProperty('--lh',v); document.getElementById('lhr').value=v; localStorage.setItem('llh',v); }
+window.setLH = setLH;
 
 function loadSettings() {
   const fs=localStorage.getItem('lfs'), lh=localStorage.getItem('llh'),
@@ -965,6 +976,7 @@ function setHL(c) {
   if (c) document.getElementById('hl'+c)?.classList.add('hon');
   else   document.getElementById('hln')?.classList.add('hon');
 }
+window.setHL = setHL;
 
 // ===== toolbar انتخاب =====
 function selSetup() {
@@ -1163,6 +1175,7 @@ async function doRate() {
     sub.textContent = 'ثبت امتیاز';
   }
 }
+window.doRate = doRate;
 
 function showAvg(avg, cnt) {
   const el = document.getElementById('avgEl');
@@ -1212,6 +1225,7 @@ async function sendCm() {
   const r = await api('/api/lesson_add_comment.php', {method:'POST', body:JSON.stringify({lesson_id:lid, message:t})});
   if (r?.success) { toast('نظر ثبت شد — پس از تایید نمایش داده می‌شود'); document.getElementById('cmTxt').value=''; }
 }
+window.sendCm = sendCm;
 
 // ===== FAQ =====
 window.togFaq = btn => {
@@ -1221,14 +1235,18 @@ window.togFaq = btn => {
 
 // ===== درس بعدی =====
 function goNext() { if(nextId) location.href=`lesson.html?id=${nextId}`; }
+window.goNext = goNext;
 
 // ===== گزارش =====
 function openRep()  { document.getElementById('rmod').classList.add('on'); }
+window.openRep = openRep;
 function closeRep() { document.getElementById('rmod').classList.remove('on'); }
+window.closeRep = closeRep;
 async function sendRep() {
   await api('/api/lesson_report.php',{method:'POST',body:JSON.stringify({lesson_id:lid,type:document.getElementById('rtype').value,text:document.getElementById('rtxt').value})});
   closeRep(); toast('📤 گزارش ارسال شد');
 }
+window.sendRep = sendRep;
 
 // ===== utils =====
 function toast(m, d=3000) {
