@@ -59,7 +59,7 @@ body.focus .snav,body.focus .mcol{display:none}
 
 /* ===== بدنه درس ===== */
 .lbody{background:var(--sur);border-radius:18px;padding:0;box-shadow:0 2px 14px rgba(0,0,0,.07);border:1px solid var(--bdr);position:relative;overflow:hidden}
-.lcontent{user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none}
+.lcontent{user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;position:relative;z-index:2}
 
 /* تصویر شاخص درس */
 .lesson-hero{width:100%;max-height:400px;object-fit:cover;display:block;border-radius:16px 16px 0 0}
@@ -72,11 +72,11 @@ body.focus .snav,body.focus .mcol{display:none}
 .meta-centered #metaEl{justify-content:center}
 .meta-centered #tagsEl{text-align:center;display:flex;flex-wrap:wrap;justify-content:center}
 
-/* واترمارک */
-.wmlayer{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:6;overflow:hidden}
-.wm{position:absolute;color:rgba(30,60,114,.08);font-size:12px;transform:rotate(-35deg);white-space:nowrap;font-weight:bold;user-select:none;-webkit-user-select:none;font-family:Arial,sans-serif;letter-spacing:.5px;line-height:1;text-shadow:0 0 1px rgba(255,255,255,.5)}
+/* واترمارک - پشت محتوا */
+.wmlayer{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden;opacity:0.12}
+.wm{position:absolute;color:#1e3c72;font-size:11px;transform:rotate(-30deg);white-space:nowrap;font-weight:bold;user-select:none;-webkit-user-select:none;font-family:Arial,sans-serif;letter-spacing:1px;line-height:1.4;text-shadow:none;opacity:0.15}
 
-.lcontent{padding:28px 36px;font-family:'BNazanin','B Nazanin','Tahoma',sans-serif}
+.lcontent{padding:28px 36px;font-family:'BNazanin','B Nazanin','Tahoma',sans-serif;position:relative;z-index:2;background:var(--sur)}
 .lcontent h1{font-size:1.65em;color:var(--navy);margin-bottom:8px}
 .lcontent h2{font-size:1.25em;color:var(--navy);margin:28px 0 10px;padding-bottom:5px;border-bottom:2px solid var(--bdr)}
 .lcontent h2::before{content:'';display:inline-block;width:4px;height:.85em;background:var(--teal);border-radius:2px;margin-left:8px;vertical-align:middle}
@@ -651,13 +651,13 @@ function buildTOC() {
   hs.forEach(h => obs.observe(h));
 }
 
-// ===== واترمارک =====
+// ===== واترمارک - پشت محتوا =====
 function watermark() {
   const layer = document.getElementById('wml');
   const name  = cu.full_name || cu.name || '';
   const phone = cu.phone || '';
   const nc    = cu.national_code || '';
-  const parts = [name, phone, nc].filter(s => s && s.trim());
+  const parts = [name, nc, phone].filter(s => s && s.trim());
   if (!parts.length) return;
   const txt = parts.join('  |  ');
 
@@ -667,28 +667,30 @@ function watermark() {
     const lcEl  = document.getElementById('lcEl');
     if (!lbody || !lcEl) return;
     
-    const H    = lcEl.scrollHeight;
+    const H    = lcEl.scrollHeight || lcEl.offsetHeight;
     const W    = lbody.offsetWidth;
-    // یک واترمارک هر ۳۵۰px ارتفاع - تراکم بیشتر
-    const cnt = Math.max(6, Math.floor(H / 350));
+    // یک واترمارک هر 200px ارتفاع - تراکم بیشتر برای پوشش کامل
+    const cnt = Math.max(10, Math.floor(H / 200));
     for (let i = 0; i < cnt; i++) {
-      const sp = document.createElement('span');
-      sp.className = 'wm';
-      sp.textContent = txt;
-      // توزیع یکنواخت + کمی تصادفی برای پوشش بهتر
-      const topPx  = Math.floor((H / cnt) * i + 50 + Math.random() * (H / cnt * 0.5));
-      const leftPx = Math.floor(10 + Math.random() * (W * 0.7));
-      sp.style.top  = topPx + 'px';
-      sp.style.left = leftPx + 'px';
-      layer.appendChild(sp);
+      for (let j = 0; j < 3; j++) { // 3 ستون واترمارک
+        const sp = document.createElement('span');
+        sp.className = 'wm';
+        sp.textContent = txt;
+        // توزیع یکنواخت در تمام صفحه
+        const topPx  = Math.floor((H / cnt) * i + 30 + Math.random() * 40);
+        const leftPx = Math.floor((W / 3) * j + 20 + Math.random() * 30);
+        sp.style.top  = topPx + 'px';
+        sp.style.left = leftPx + 'px';
+        layer.appendChild(sp);
+      }
     }
   }
 
   // اجرا بعد از رندر کامل محتوا
-  setTimeout(place, 900);
+  setTimeout(place, 600);
+  setTimeout(place, 1200);
+  setTimeout(place, 2000);
   window.addEventListener('resize', () => setTimeout(place, 300));
-  // تکرار برای اطمینان از لود کامل تصاویر
-  setTimeout(place, 1500);
 }
 
 // ===== جلوگیری از کپی =====
@@ -744,33 +746,57 @@ function noCopy() {
 
 // ===== پیشرفت اسکرول =====
 function scrollSetup() {
-  window.addEventListener('scroll', onScroll, {passive: true});
+  // استفاده از requestAnimationFrame برای عملکرد بهتر
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        onScroll();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, {passive: true});
+  
   onScroll(); // اجرای اولیه
   
-  // اطمینان از محاسبه مجدد پس از لود کامل تصاویر
+  // اطمینان از محاسبه مجدد پس از لود کامل تصاویر و محتوا
   window.addEventListener('load', () => {
     setTimeout(onScroll, 100);
     setTimeout(onScroll, 500);
+    setTimeout(onScroll, 1000);
   });
+  
+  // مشاهده تغییرات اندازه با ResizeObserver
+  const lbody = document.getElementById('lbody');
+  if (lbody && window.ResizeObserver) {
+    new ResizeObserver(() => {
+      setTimeout(onScroll, 100);
+    }).observe(lbody);
+  }
 }
 
 function onScroll() {
   const lbody = document.getElementById('lbody');
   if (!lbody) return;
 
+  const lcEl = document.getElementById('lcEl');
+  if (!lcEl) return;
+
   // محاسبه درصد اسکرول نسبت به بدنه درس
   const bodyTop    = lbody.getBoundingClientRect().top + window.scrollY;
-  const bodyH      = lbody.scrollHeight;
+  const bodyH      = lcEl.scrollHeight;
   const viewportH  = window.innerHeight;
   
-  // محاسبه مقدار اسکرول شده از ابتدای lbody
+  // محاسبه مقدار اسکرول شده از ابتدای lcontent
   const scrolledPastTop = window.scrollY - bodyTop;
   
-  // درصد پیشرفت: چه مقدار از lbody اسکرول شده
+  // درصد پیشرفت: چه مقدار از محتوای قابل مشاهده اسکرول شده
   let progress = 0;
   if (scrolledPastTop > 0) {
     // وقتی بالای lbody هستیم، شروع به شمارش می‌کنیم
-    progress = (scrolledPastTop + viewportH * 0.3) / bodyH * 100;
+    // اضافه کردن 40% از ارتفاع viewport برای محاسبه بهتر
+    progress = ((scrolledPastTop + viewportH * 0.4) / bodyH) * 100;
   }
   
   // محدود کردن بین 0 تا 100
@@ -778,7 +804,7 @@ function onScroll() {
   
   // اگر کاربر به انتهای صفحه رسیده
   const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
-  if (window.scrollY >= scrollTotal - 10) {
+  if (window.scrollY >= scrollTotal - 5) {
     spct = 100;
   }
 
