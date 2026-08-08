@@ -21,9 +21,9 @@ body{background:var(--bg);color:var(--txt);font-family:'BNazanin','B Nazanin','T
 
 /* ===== هدر موبایل-فرست ===== */
 .top-bar{position:sticky;top:0;z-index:200;background:var(--sur);border-bottom:1px solid var(--bdr);height:var(--hh);display:flex;align-items:center;padding:0 12px;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.06);flex-wrap:nowrap;overflow:hidden}
-.logo{font-size:1.1em;font-weight:bold;color:var(--navy);text-decoration:none;white-space:nowrap;flex-shrink:0}
+.logo{font-size:1.5em;font-weight:bold;color:var(--navy);text-decoration:none;white-space:nowrap;flex-shrink:0}
 .logo span{color:var(--teal)}
-.lesson-title-top{flex:1;font-size:1em;font-weight:bold;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
+.lesson-title-top{flex:1;font-size:1.35em;font-weight:bold;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
 .tb-btns{display:flex;gap:4px;flex-shrink:0}
 .tb-btn{background:none;border:1px solid var(--bdr);border-radius:7px;padding:4px 8px;cursor:pointer;font-size:.75em;color:var(--txt);transition:.2s;white-space:nowrap;font-family:inherit;display:flex;align-items:center;gap:3px}
 .tb-btn:hover,.tb-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -62,23 +62,26 @@ body.focus .snav,body.focus .mcol{display:none}
 .lcontent{position:relative;z-index:2}
 
 /* تصویر شاخص درس */
-.lesson-hero{width:100%;max-height:400px;object-fit:cover;display:block;border-radius:16px 16px 0 0}
-.lesson-hero-placeholder{width:100%;height:200px;background:linear-gradient(135deg,var(--navy),#2a5298,var(--teal));border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:center;font-size:4em}
+.lesson-hero{width:100%;max-height:450px;object-fit:cover;display:block;border-radius:16px 16px 0 0}
+.lesson-hero-placeholder{width:100%;height:250px;background:linear-gradient(135deg,var(--navy),#2a5298,var(--teal));border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:center;font-size:4em}
 
 /* اطلاعات درس وسط‌چین */
-.meta-centered{text-align:center;display:flex;flex-direction:column;align-items:center;padding:20px 24px}
+.meta-centered{text-align:center;display:flex;flex-direction:column;align-items:center;padding:25px 24px;margin-bottom:15px}
 .meta-centered #bcEl{text-align:center}
 .meta-centered #titleEl{text-align:center}
 .meta-centered #metaEl{justify-content:center}
 .meta-centered #tagsEl{text-align:center;display:flex;flex-wrap:wrap;justify-content:center}
 
 /* واترمارک - پشت محتوا */
-.wmlayer{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden;opacity:0.12}
-.wm{position:absolute;color:#1e3c72;font-size:11px;transform:rotate(-30deg);white-space:nowrap;font-weight:bold;user-select:none;-webkit-user-select:none;font-family:Arial,sans-serif;letter-spacing:1px;line-height:1.4;text-shadow:none;opacity:0.15}
+.wmlayer{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden;opacity:0.08}
+.wm{position:absolute;color:#1e3c72;font-size:10px;transform:rotate(-35deg);white-space:nowrap;font-weight:bold;font-family:Arial,sans-serif;letter-spacing:0.5px;line-height:1.6;opacity:0.12;text-shadow:0 0 1px rgba(255,255,255,0.3)}
 
-.lcontent{padding:28px 36px;font-family:'BNazanin','B Nazanin','Tahoma',sans-serif;position:relative;z-index:2;background:var(--sur)}
-.lcontent h1{font-size:1.65em;color:var(--navy);margin-bottom:8px}
-.lcontent h2{font-size:1.25em;color:var(--navy);margin:28px 0 10px;padding-bottom:5px;border-bottom:2px solid var(--bdr)}
+.lcontent{padding:28px 36px;font-family:'BNazanin','B Nazanin','Tahoma',sans-serif;position:relative;z-index:2;background:var(--sur);user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;cursor:default}
+.lcontent.hl-text{user-select:text!important;-webkit-user-select:text!important;-moz-user-select:text!important;-ms-user-select:text!important;cursor:text}
+.lcontent p,.lcontent li,.lcontent h1,.lcontent h2,.lcontent h3,.lcontent h4,.lcontent h5,.lcontent h6,.lcontent div,.lcontent span,.lcontent td,.lcontent th{user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none}
+.lcontent .hl-y,.lcontent .hl-g,.lcontent .hl-p,.lcontent .hl-text{user-select:text!important;-webkit-user-select:text!important;-moz-user-select:text!important;-ms-user-select:text!important}
+.lcontent h1{font-size:1.65em;color:var(--navy);margin-bottom:20px;margin-top:10px}
+.lcontent h2{font-size:1.25em;color:var(--navy);margin:35px 0 15px;padding-bottom:5px;border-bottom:2px solid var(--bdr)}
 .lcontent h2::before{content:'';display:inline-block;width:4px;height:.85em;background:var(--teal);border-radius:2px;margin-left:8px;vertical-align:middle}
 .lcontent h3{font-size:1.06em;color:var(--navy);margin:18px 0 7px}
 .lcontent p{margin-bottom:12px;text-align:justify}
@@ -113,6 +116,7 @@ body.night .box-info{background:#192240;color:#9ab4f0}
 .hl-y{background:rgba(255,220,0,.45);border-radius:2px;padding:0 1px}
 .hl-g{background:rgba(39,174,96,.28);border-radius:2px;padding:0 1px}
 .hl-p{background:rgba(231,76,60,.2);border-radius:2px;padding:0 1px}
+.hl-text{user-select:text!important;-webkit-user-select:text!important;-moz-user-select:text!important;-ms-user-select:text!important;cursor:text}
 
 /* toolbar انتخاب */
 #stb{display:none;position:fixed;background:var(--navy);border-radius:10px;padding:5px 8px;gap:4px;z-index:600;box-shadow:0 4px 16px rgba(0,0,0,.3);transform:translateX(50%)}
@@ -668,16 +672,16 @@ function watermark() {
     
     const H    = lcEl.scrollHeight || lcEl.offsetHeight;
     const W    = lbody.offsetWidth;
-    // یک واترمارک هر 200px ارتفاع - تراکم بیشتر برای پوشش کامل
-    const cnt = Math.max(10, Math.floor(H / 200));
+    // یک واترمارک هر 100px ارتفاع - تراکم بسیار بیشتر برای پوشش کامل پشت متن
+    const cnt = Math.max(20, Math.floor(H / 100));
     for (let i = 0; i < cnt; i++) {
-      for (let j = 0; j < 3; j++) { // 3 ستون واترمارک
+      for (let j = 0; j < 5; j++) { // 5 ستون واترمارک برای پوشش بهتر
         const sp = document.createElement('span');
         sp.className = 'wm';
         sp.textContent = txt;
-        // توزیع یکنواخت در تمام صفحه
-        const topPx  = Math.floor((H / cnt) * i + 30 + Math.random() * 40);
-        const leftPx = Math.floor((W / 3) * j + 20 + Math.random() * 30);
+        // توزیع یکنواخت در تمام صفحه با همپوشانی
+        const topPx  = Math.floor((H / cnt) * i + 15 + (i % 2) * 25);
+        const leftPx = Math.floor((W / 5) * j + 5 + (j % 2) * 15);
         sp.style.top  = topPx + 'px';
         sp.style.left = leftPx + 'px';
         layer.appendChild(sp);
@@ -685,11 +689,21 @@ function watermark() {
     }
   }
 
-  // اجرا بعد از رندر کامل محتوا
+  // اجرا بعد از رندر کامل محتوا - چندین بار برای اطمینان
+  setTimeout(place, 300);
   setTimeout(place, 600);
-  setTimeout(place, 1200);
-  setTimeout(place, 2000);
-  window.addEventListener('resize', () => setTimeout(place, 300));
+  setTimeout(place, 1000);
+  setTimeout(place, 1800);
+  setTimeout(place, 2800);
+  window.addEventListener('resize', () => setTimeout(place, 200));
+  
+  // مشاهده تغییرات DOM با MutationObserver
+  const lcEl = document.getElementById('lcEl');
+  if (lcEl && window.MutationObserver) {
+    new MutationObserver(() => {
+      setTimeout(place, 150);
+    }).observe(lcEl, {childList: true, subtree: true, characterData: true});
+  }
 }
 
 // ===== جلوگیری از کپی =====
@@ -744,7 +758,10 @@ function noCopy() {
 function scrollSetup() {
   // استفاده از requestAnimationFrame برای عملکرد بهتر
   let ticking = false;
+  let lastScrollY = window.scrollY;
+  
   window.addEventListener('scroll', () => {
+    lastScrollY = window.scrollY;
     if (!ticking) {
       window.requestAnimationFrame(() => {
         onScroll();
@@ -754,21 +771,36 @@ function scrollSetup() {
     }
   }, {passive: true});
   
-  onScroll(); // اجرای اولیه
+  // اجرای اولیه با تاخیر کم
+  setTimeout(onScroll, 100);
+  setTimeout(onScroll, 300);
+  setTimeout(onScroll, 600);
   
   // اطمینان از محاسبه مجدد پس از لود کامل تصاویر و محتوا
   window.addEventListener('load', () => {
-    setTimeout(onScroll, 100);
+    setTimeout(onScroll, 50);
+    setTimeout(onScroll, 200);
     setTimeout(onScroll, 500);
     setTimeout(onScroll, 1000);
+    setTimeout(onScroll, 2000);
   });
   
   // مشاهده تغییرات اندازه با ResizeObserver
   const lbody = document.getElementById('lbody');
+  const lcEl = document.getElementById('lcEl');
   if (lbody && window.ResizeObserver) {
-    new ResizeObserver(() => {
+    const observer = new ResizeObserver(() => {
+      setTimeout(onScroll, 50);
+    });
+    observer.observe(lbody);
+    if (lcEl) observer.observe(lcEl);
+  }
+  
+  // همچنین تغییرات DOM را رصد کن
+  if (lcEl && window.MutationObserver) {
+    new MutationObserver(() => {
       setTimeout(onScroll, 100);
-    }).observe(lbody);
+    }).observe(lcEl, {childList: true, subtree: true});
   }
 }
 
@@ -924,6 +956,9 @@ function loadSettings() {
 }
 
 // ===== هایلایت =====
+let hlOn = false;
+let curHL = 'y';
+
 function setHL(c) {
   hlOn = !!c; curHL = c;
   ['y','g','p','n'].forEach(k => document.getElementById('hl'+k)?.classList.remove('hon'));
@@ -936,31 +971,72 @@ function selSetup() {
   const tb = document.getElementById('stb');
   const lcEl = document.getElementById('lcEl');
   
-  document.addEventListener('mouseup', () => {
-    setTimeout(() => {
-      const sel = window.getSelection();
-      if (!sel || !sel.toString().trim()) { tb.classList.remove('on'); return; }
-      const range = sel.getRangeAt(0);
-      if (!lcEl || !lcEl.contains(range.commonAncestorContainer)) {
-        tb.classList.remove('on'); return;
-      }
-      const rect = range.getBoundingClientRect();
-      // موقعیت toolbar
-      tb.style.top  = (rect.top + window.scrollY - 46) + 'px';
-      tb.style.left = (rect.left + window.scrollX + rect.width / 2) + 'px';
-      tb.classList.add('on');
-    }, 10);
+  let isSelecting = false;
+  let selectTimeout = null;
+  let selectionStartPoint = null;
+  
+  // فعال‌سازی هایلایت با کشیدن روی متن - فقط وقتی رنگ انتخاب شده
+  lcEl.addEventListener('mousedown', e => {
+    if (!hlOn || !curHL) return;
+    isSelecting = true;
+    selectionStartPoint = { x: e.clientX, y: e.clientY };
+    // اجازه انتخاب متن هنگام کشیدن ماوس
+    lcEl.classList.add('hl-text');
+  });
+  
+  lcEl.addEventListener('mousemove', e => {
+    if (!isSelecting || !hlOn || !curHL) return;
+    // اگر کاربر ماوس را کشیده، انتخاب را شروع کن
+    const dx = Math.abs(e.clientX - selectionStartPoint.x);
+    const dy = Math.abs(e.clientY - selectionStartPoint.y);
+    if (dx > 5 || dy > 5) {
+      // در حال کشیدن هستیم، اجازه بده انتخاب اتفاق بیفتد
+      lcEl.classList.add('hl-text');
+    }
+  });
+  
+  document.addEventListener('mouseup', e => {
+    if (isSelecting) {
+      isSelecting = false;
+      setTimeout(() => {
+        const sel = window.getSelection();
+        const selectedText = sel ? sel.toString().trim() : '';
+        
+        if (!selectedText) { 
+          tb.classList.remove('on'); 
+          lcEl.classList.remove('hl-text');
+          return; 
+        }
+        
+        const range = sel.getRangeAt(0);
+        if (!lcEl || !lcEl.contains(range.commonAncestorContainer)) {
+          tb.classList.remove('on'); 
+          lcEl.classList.remove('hl-text');
+          return;
+        }
+        
+        // نمایش toolbar برای هایلایت کردن
+        const rect = range.getBoundingClientRect();
+        tb.style.top  = (rect.top + window.scrollY - 46) + 'px';
+        tb.style.left = (rect.left + window.scrollX + rect.width / 2) + 'px';
+        tb.classList.add('on');
+      }, 50);
+    }
   });
   
   document.addEventListener('mousedown', e => {
-    if (!tb.contains(e.target)) tb.classList.remove('on');
+    if (!tb.contains(e.target) && !lcEl.contains(e.target)) {
+      tb.classList.remove('on');
+      lcEl.classList.remove('hl-text');
+    }
   });
   
   // لمس موبایل
   document.addEventListener('touchend', () => {
     setTimeout(() => {
       const sel = window.getSelection();
-      if (!sel || !sel.toString().trim()) { tb.classList.remove('on'); return; }
+      const selectedText = sel ? sel.toString().trim() : '';
+      if (!selectedText) { tb.classList.remove('on'); return; }
       const range = sel.getRangeAt(0);
       if (!lcEl || !lcEl.contains(range.commonAncestorContainer)) { tb.classList.remove('on'); return; }
       const rect = range.getBoundingClientRect();
