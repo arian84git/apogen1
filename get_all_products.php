@@ -1,30 +1,63 @@
 <?php
 require_once 'config.php';
 
-$page = isset($_GET['page']) ? intval($_GET['page']) : 1;
-$search = isset($_GET['search']) ? $_GET['search'] : '';
+header('Content-Type: application/json; charset=utf-8');
+
+// Input validation and sanitization
+$page = max(1, isset($_GET['page']) ? intval($_GET['page']) : 1);
+$search = isset($_GET['search']) ? trim($_GET['search']) : '';
 $per_page = 12;
 $offset = ($page - 1) * $per_page;
 
+// Build secure query with prepared statements
 $where = "active = 1 AND type = 'product'";
+$params = [];
+$types = "";
+
 if (!empty($search)) {
     $searchTerm = "%$search%";
-    $where .= " AND (title LIKE '$searchTerm' OR description LIKE '$searchTerm')";
+    $where .= " AND (title LIKE ? OR description LIKE ?)";
+    $params[] = $searchTerm;
+    $params[] = $searchTerm;
+    $types .= "ss";
 }
 
-$sql = "SELECT * FROM products WHERE $where ORDER BY id DESC LIMIT $offset, $per_page";
-$result = $conn->query($sql);
+// Optimized: Only select needed columns instead of SELECT *
+$sql = "SELECT id, title, description, price, image_url, created_at 
+        FROM products 
+        WHERE $where 
+        ORDER BY id DESC 
+        LIMIT ?, ?";
+
+$stmt = $conn->prepare($sql);
+if (!empty($params)) {
+    $stmt->bind_param($types . "ii", ...array_merge($params, [$offset, $per_page]));
+} else {
+    $stmt->bind_param("ii", $offset, $per_page);
+}
+$stmt->execute();
+$result = $stmt->get_result();
+
 $products = [];
 while ($row = $result->fetch_assoc()) {
     $products[] = $row;
 }
+$stmt->close();
 
-$total = $conn->query("SELECT COUNT(*) as c FROM products WHERE $where")->fetch_assoc()['c'];
+// Optimized: Reuse the same WHERE clause for count
+$countSql = "SELECT COUNT(*) as c FROM products WHERE $where";
+$countStmt = $conn->prepare($countSql);
+if (!empty($params)) {
+    $countStmt->bind_param($types, ...$params);
+}
+$countStmt->execute();
+$total = $countStmt->get_result()->fetch_assoc()['c'];
+$countStmt->close();
 
 echo json_encode([
     'products' => $products,
     'total' => $total,
     'total_pages' => ceil($total / $per_page),
     'current_page' => $page
-]);
+], JSON_UNESCAPED_UNICODE);
 ?>

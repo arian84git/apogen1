@@ -28,7 +28,16 @@ if ($stmt->execute()) {
             rating_count = (SELECT COUNT(*)       FROM lesson_ratings WHERE lesson_id = $lessonId)
         WHERE id = $lessonId
     ");
-    echo json_encode(['success' => true], JSON_UNESCAPED_UNICODE);
+    
+    // دریافت اطلاعات جدید امتیاز
+    $result = $conn->query("SELECT avg_rating, rating_count FROM lessons WHERE id = $lessonId");
+    $row = $result->fetch_assoc();
+    
+    echo json_encode([
+        'success' => true,
+        'avg_rating' => $row['avg_rating'] ?? 0,
+        'rating_count' => $row['rating_count'] ?? 1
+    ], JSON_UNESCAPED_UNICODE);
 } else {
     echo json_encode(['error' => $conn->error], JSON_UNESCAPED_UNICODE);
 }

@@ -58,15 +58,23 @@ body.focus .snav,body.focus .mcol{display:none}
 .sbar-d{background:#e8f9f5;color:#1a5c47}
 
 /* ===== بدنه درس ===== */
-.lbody{background:var(--sur);border-radius:18px;padding:0;box-shadow:0 2px 14px rgba(0,0,0,.07);border:1px solid var(--bdr);position:relative;overflow:hidden;user-select:none;-webkit-user-select:none}
+.lbody{background:var(--sur);border-radius:18px;padding:0;box-shadow:0 2px 14px rgba(0,0,0,.07);border:1px solid var(--bdr);position:relative;overflow:hidden}
+.lcontent{user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none}
 
 /* تصویر شاخص درس */
-.lesson-hero{width:100%;max-height:320px;object-fit:cover;display:block;border-radius:16px 16px 0 0}
-.lesson-hero-placeholder{width:100%;height:160px;background:linear-gradient(135deg,var(--navy),#2a5298,var(--teal));border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:center;font-size:4em}
+.lesson-hero{width:100%;max-height:400px;object-fit:cover;display:block;border-radius:16px 16px 0 0}
+.lesson-hero-placeholder{width:100%;height:200px;background:linear-gradient(135deg,var(--navy),#2a5298,var(--teal));border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:center;font-size:4em}
+
+/* اطلاعات درس وسط‌چین */
+.meta-centered{text-align:center;display:flex;flex-direction:column;align-items:center;padding:20px 24px}
+.meta-centered #bcEl{text-align:center}
+.meta-centered #titleEl{text-align:center}
+.meta-centered #metaEl{justify-content:center}
+.meta-centered #tagsEl{text-align:center;display:flex;flex-wrap:wrap;justify-content:center}
 
 /* واترمارک */
 .wmlayer{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:6;overflow:hidden}
-.wm{position:absolute;color:rgba(30,60,114,.06);font-size:11px;transform:rotate(-35deg);white-space:nowrap;font-weight:bold;user-select:none;-webkit-user-select:none;font-family:Arial,sans-serif;letter-spacing:.4px;line-height:1}
+.wm{position:absolute;color:rgba(30,60,114,.08);font-size:12px;transform:rotate(-35deg);white-space:nowrap;font-weight:bold;user-select:none;-webkit-user-select:none;font-family:Arial,sans-serif;letter-spacing:.5px;line-height:1;text-shadow:0 0 1px rgba(255,255,255,.5)}
 
 .lcontent{padding:28px 36px;font-family:'BNazanin','B Nazanin','Tahoma',sans-serif}
 .lcontent h1{font-size:1.65em;color:var(--navy);margin-bottom:8px}
@@ -305,9 +313,9 @@ input[type=range]{accent-color:var(--teal);flex:1;min-width:70px}
 
   <!-- محتوا -->
   <main id="mainCol">
-    <!-- متا درس -->
-    <div class="card" id="metaBar" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px">
-      <div style="flex:1">
+    <!-- متا درس - وسط‌چین با تصویر بالا -->
+    <div class="card meta-centered" id="metaBar" style="margin-bottom:0">
+      <div style="width:100%">
         <div style="font-size:.74em;color:var(--muted);margin-bottom:3px" id="bcEl">...</div>
         <h1 style="font-size:1.35em;color:var(--navy);margin-bottom:5px" id="titleEl">...</h1>
         <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:.78em;color:var(--muted)" id="metaEl"></div>
@@ -655,46 +663,82 @@ function watermark() {
 
   function place() {
     layer.innerHTML = '';
-    const body = document.getElementById('lbody');
-    const H    = body.scrollHeight;
-    const W    = body.offsetWidth;
-    // یک واترمارک هر ۴۵۰px ارتفاع
-    const cnt = Math.max(4, Math.floor(H / 450));
+    const lbody = document.getElementById('lbody');
+    const lcEl  = document.getElementById('lcEl');
+    if (!lbody || !lcEl) return;
+    
+    const H    = lcEl.scrollHeight;
+    const W    = lbody.offsetWidth;
+    // یک واترمارک هر ۳۵۰px ارتفاع - تراکم بیشتر
+    const cnt = Math.max(6, Math.floor(H / 350));
     for (let i = 0; i < cnt; i++) {
       const sp = document.createElement('span');
       sp.className = 'wm';
       sp.textContent = txt;
-      // توزیع یکنواخت + کمی تصادفی
-      const topPx  = Math.floor((H / cnt) * i + Math.random() * (H / cnt * 0.6));
-      const leftPx = Math.floor(20 + Math.random() * (W * 0.5));
+      // توزیع یکنواخت + کمی تصادفی برای پوشش بهتر
+      const topPx  = Math.floor((H / cnt) * i + 50 + Math.random() * (H / cnt * 0.5));
+      const leftPx = Math.floor(10 + Math.random() * (W * 0.7));
       sp.style.top  = topPx + 'px';
       sp.style.left = leftPx + 'px';
       layer.appendChild(sp);
     }
   }
 
-  // اجرا بعد از رندر محتوا
-  setTimeout(place, 700);
+  // اجرا بعد از رندر کامل محتوا
+  setTimeout(place, 900);
   window.addEventListener('resize', () => setTimeout(place, 300));
+  // تکرار برای اطمینان از لود کامل تصاویر
+  setTimeout(place, 1500);
 }
 
 // ===== جلوگیری از کپی =====
 function noCopy() {
-  const body = document.getElementById('lbody');
-  body.addEventListener('contextmenu', e => e.preventDefault());
+  const lcontent = document.getElementById('lcontent');
+  if (!lcontent) return;
+  
+  // غیرفعال کردن انتخاب متن در کل محتوا
+  lcontent.style.userSelect = 'none';
+  lcontent.style.webkitUserSelect = 'none';
+  lcontent.style.mozUserSelect = 'none';
+  lcontent.style.msUserSelect = 'none';
+  
+  // جلوگیری از منوی راست‌کلیک
+  lcontent.addEventListener('contextmenu', e => {
+    e.preventDefault();
+    toast('🚫 کپی‌برداری مجاز نیست');
+    return false;
+  });
+  
+  // مدیریت کپی - اضافه کردن واترمارک به متن کپی‌شده
   document.addEventListener('copy', e => {
     const sel = window.getSelection().toString();
-    if (!sel) return;
-    const wm = `${sel}\n\n— کپی شده توسط: ${cu.full_name||''} | ${cu.phone||''}`;
+    if (!sel || sel.trim().length === 0) return;
+    
+    // فقط اگر از داخل درسنامه کپی می‌شود
+    const range = window.getSelection().getRangeAt(0);
+    if (!lcontent.contains(range.commonAncestorContainer)) return;
+    
+    const wm = `${sel}\n\n— کپی شده توسط: ${cu.full_name||''} | کد ملی: ${cu.national_code||''} | شماره: ${cu.phone||''}`;
     e.clipboardData.setData('text/plain', wm);
-    e.clipboardData.setData('text/html', `${sel}<br><small style="color:gray">منبع: آپوژن — ${cu.full_name||''}</small>`);
+    e.clipboardData.setData('text/html', `${sel}<br><small style="color:gray">منبع: آپوژن — ${cu.full_name||''} (${cu.national_code||''})</small>`);
     e.preventDefault();
     toast('⚠️ اطلاعات شما به متن کپی‌شده اضافه شد');
   });
+  
+  // جلوگیری از پرینت و اسکرین‌شات
   window.addEventListener('keydown', e => {
-    if (e.key === 'PrintScreen') { navigator.clipboard.writeText('').catch(()=>{}); toast('🚫 اسکرین‌شات مجاز نیست'); }
-    if ((e.ctrlKey||e.metaKey) && e.key === 'p') { e.preventDefault(); toast('🚫 چاپ مجاز نیست'); }
-    if (e.key==='F12'||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['I','J','C'].includes(e.key))) e.preventDefault();
+    if (e.key === 'PrintScreen') { 
+      navigator.clipboard.writeText('').catch(()=>{}); 
+      toast('🚫 اسکرین‌شات مجاز نیست'); 
+    }
+    if ((e.ctrlKey||e.metaKey) && e.key === 'p') { 
+      e.preventDefault(); 
+      toast('🚫 چاپ مجاز نیست'); 
+    }
+    if (e.key==='F12'||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['I','J','C'].includes(e.key))) {
+      e.preventDefault();
+      toast('🚫 دسترسی به ابزار توسعه‌دهنده مجاز نیست');
+    }
   });
 }
 
@@ -702,17 +746,41 @@ function noCopy() {
 function scrollSetup() {
   window.addEventListener('scroll', onScroll, {passive: true});
   onScroll(); // اجرای اولیه
+  
+  // اطمینان از محاسبه مجدد پس از لود کامل تصاویر
+  window.addEventListener('load', () => {
+    setTimeout(onScroll, 100);
+    setTimeout(onScroll, 500);
+  });
 }
 
 function onScroll() {
-  const body = document.getElementById('lbody');
-  if (!body) return;
+  const lbody = document.getElementById('lbody');
+  if (!lbody) return;
 
   // محاسبه درصد اسکرول نسبت به بدنه درس
-  const bodyTop    = body.getBoundingClientRect().top + window.scrollY;
-  const bodyH      = body.scrollHeight;
-  const scrolled   = window.scrollY + window.innerHeight - bodyTop;
-  spct = Math.min(100, Math.max(0, Math.round((scrolled / bodyH) * 100)));
+  const bodyTop    = lbody.getBoundingClientRect().top + window.scrollY;
+  const bodyH      = lbody.scrollHeight;
+  const viewportH  = window.innerHeight;
+  
+  // محاسبه مقدار اسکرول شده از ابتدای lbody
+  const scrolledPastTop = window.scrollY - bodyTop;
+  
+  // درصد پیشرفت: چه مقدار از lbody اسکرول شده
+  let progress = 0;
+  if (scrolledPastTop > 0) {
+    // وقتی بالای lbody هستیم، شروع به شمارش می‌کنیم
+    progress = (scrolledPastTop + viewportH * 0.3) / bodyH * 100;
+  }
+  
+  // محدود کردن بین 0 تا 100
+  spct = Math.min(100, Math.max(0, Math.round(progress)));
+  
+  // اگر کاربر به انتهای صفحه رسیده
+  const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
+  if (window.scrollY >= scrollTotal - 10) {
+    spct = 100;
+  }
 
   // نوار بالا
   document.getElementById('rbar').style.width = spct + '%';
@@ -950,12 +1018,38 @@ function starSetup() {
 }
 
 async function doRate() {
-  if (!selRating) return;
-  const r = await api('/api/lesson_rate.php', {method:'POST', body:JSON.stringify({lesson_id:lid, rating:selRating})});
-  if (r?.success) {
-    toast('⭐ امتیاز ثبت شد، ممنون!');
-    document.getElementById('ssub').disabled = true;
-    document.getElementById('ssub').textContent = '✅ ثبت شد';
+  if (!selRating) {
+    toast('لطفاً یک ستاره انتخاب کنید');
+    return;
+  }
+  
+  const sub = document.getElementById('ssub');
+  sub.disabled = true;
+  sub.textContent = '⏳ در حال ثبت...';
+  
+  try {
+    const r = await api('/api/lesson_rate.php', {
+      method: 'POST', 
+      body: JSON.stringify({ lesson_id: lid, rating: selRating })
+    });
+    
+    if (r?.success) {
+      toast('⭐ امتیاز ثبت شد، ممنون!');
+      document.getElementById('ssub').textContent = '✅ ثبت شد';
+      
+      // نمایش امتیاز میانگین اگر موجود است
+      if (r.avg_rating) {
+        showAvg(r.avg_rating, r.rating_count || 1);
+      }
+    } else {
+      toast('❌ خطا در ثبت امتیاز: ' + (r?.error || 'نامشخص'));
+      sub.disabled = false;
+      sub.textContent = 'ثبت امتیاز';
+    }
+  } catch (e) {
+    toast('❌ خطا در ارتباط با سرور');
+    sub.disabled = false;
+    sub.textContent = 'ثبت امتیاز';
   }
 }
 
